@@ -92,7 +92,69 @@ function speak(text){if(!('speechSynthesis'in window)){log('VOICE','Pembacaan su
 function openGemini(){log('ACTION','Membuka Gemini.');location.href='https://gemini.google.com/app'}
 function openYouTube(){log('ACTION','Membuka YouTube.');location.href='https://m.youtube.com'}
 function showHelp(){const msg='Saya adalah dashboard JARVIS versi pertama. Saya dapat membuka Gemini dan YouTube, menerima input, serta mencoba fitur suara browser. Untuk jawaban AI, lanjutkan percakapan di Gemini.';log('HELP',msg);speak(msg)}
-function runCommand(v){const c=v.trim();if(!c)return;log('YOU',c);$('command').value='';const q=c.toLowerCase();if(q.includes('youtube')){openYouTube();return}if(q.includes('gemini')||q.includes('tanya')||q.includes('ai')){openGemini();return}if(q.includes('jam')){const msg='Waktu pada perangkat: '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});log('JARVIS',msg);speak(msg);return}const msg='Perintah diterima. Untuk jawaban cerdas, silakan lanjutkan di Gemini melalui tombol Buka Gemini.';log('JARVIS',msg);speak(msg)}
+
+function runCommand(v){
+  const c=v.trim();
+  if(!c)return;
+
+  log('YOU',c);
+  $('command').value='';
+
+  const q=c.toLowerCase();
+  let msg='';
+
+  if(q.includes('halo') || q.includes('hai')){
+    msg='Halo. JARVIS siap membantu. Apa yang ingin kamu lakukan?';
+  }
+  else if(q.includes('nama kamu')){
+    msg='Nama saya JARVIS, asisten pribadi digital Anda.';
+  }
+  else if(q.includes('siapa kamu')){
+    msg='Saya JARVIS, asisten digital yang sedang dikembangkan.';
+  }
+  else if(q.includes('jam')){
+    msg='Waktu pada perangkat: '+
+    new Date().toLocaleTimeString('id-ID',{
+      hour:'2-digit',
+      minute:'2-digit'
+    });
+  }
+  else if(q.includes('tanggal') || q.includes('hari ini')){
+    msg='Hari ini '+new Date().toLocaleDateString('id-ID',{
+      weekday:'long',
+      day:'numeric',
+      month:'long',
+      year:'numeric'
+    });
+  }
+  else if(q.includes('youtube')){
+    msg='Baik. Membuka YouTube.';
+    log('JARVIS',msg);
+    speak(msg);
+    openYouTube();
+    return;
+  }
+  else if(q.includes('gemini')){
+    msg='Membuka Gemini.';
+    log('JARVIS',msg);
+    speak(msg);
+    openGemini();
+    return;
+  }
+  else if(q.includes('terima kasih')){
+    msg='Sama-sama. Senang bisa membantu.';
+  }
+  else if(q.includes('kamu bisa apa')){
+    msg='Saya bisa mengenali suara, menjawab beberapa pertanyaan dasar, membaca waktu dan tanggal, serta membuka layanan tertentu.';
+  }
+  else{
+    msg='Maaf, saya belum memahami perintah tersebut. Silakan coba pertanyaan lain.';
+  }
+
+  log('JARVIS',msg);
+  speak(msg);
+}
+
 $('send').addEventListener('click',()=>runCommand($('command').value));
 $('command').addEventListener('keydown',e=>{if(e.key==='Enter')runCommand($('command').value)});
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
