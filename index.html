@@ -1,97 +1,244 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#050b14">
-<title>J.A.R.V.I.S. — Personal Assistant</title>
+<meta name="theme-color" content="#020914">
+<title>J.A.R.V.I.S. — Holographic V2.0</title>
 <style>
-:root{--bg:#050b14;--panel:#0a1726;--line:#123d60;--blue:#20baff;--cyan:#68e2ff;--green:#4df0b1;--muted:#8da9bd;--white:#eaf7ff}
+:root{
+  --bg:#020914;
+  --panel:rgba(5,25,43,.78);
+  --line:#12618b;
+  --blue:#16baff;
+  --cyan:#72e5ff;
+  --green:#48f5bd;
+  --muted:#82aabd;
+  --white:#e8faff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#0c2944 0,#050b14 48%,#02060b 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-.wrap{max-width:760px;margin:auto;padding:16px 14px 28px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:7px 2px 14px}
-.brand{font-weight:800;letter-spacing:3px;color:var(--cyan);font-size:19px}
-.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
-.pill{font-size:11px;border:1px solid #176448;color:var(--green);border-radius:20px;padding:6px 10px}
-.hero{text-align:center;padding:26px 0 20px}
-.core{width:190px;height:190px;border-radius:50%;margin:0 auto 14px;border:1px solid #1b9bd4;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#0e3552 0,#071827 55%,#050b14 72%);box-shadow:0 0 18px #087cb966,inset 0 0 25px #087cb944}
-.core:before,.core:after{content:"";position:absolute;border:1px solid #168dc5;border-radius:50%;inset:9px;box-shadow:0 0 12px #08a9ff66}
-.core:after{inset:-8px;border-style:dashed;opacity:.65}
-.core.listening{box-shadow:0 0 35px #16c8ff,inset 0 0 35px #087cb9}
-.core span{font-size:25px;font-weight:800;letter-spacing:4px;text-shadow:0 0 15px var(--blue)}
-.status{font-size:12px;color:var(--green);letter-spacing:2px}
-.wave{height:25px;display:flex;gap:4px;justify-content:center;align-items:center;margin-top:14px}
-.wave i{width:3px;height:8px;background:var(--cyan);border-radius:5px;opacity:.8}
-.wave i:nth-child(3n){height:17px}.wave i:nth-child(4n){height:12px}
-h2{font-size:13px;letter-spacing:1.7px;color:var(--cyan);font-weight:700;margin:0 0 12px;text-transform:uppercase}
-.panel{background:linear-gradient(145deg,#0b1b2bdf,#07111ddd);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0;box-shadow:0 8px 24px #0005}
+body{
+  margin:0;min-height:100vh;color:var(--white);
+  font-family:system-ui,sans-serif;
+  background:
+  radial-gradient(ellipse at 50% 20%,#073354 0%,transparent 48%),
+  linear-gradient(145deg,#020914,#041321 55%,#01060d);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:linear-gradient(transparent 50%,rgba(35,180,255,.025) 50%);
+  background-size:100% 4px;z-index:5;
+}
+.wrap{max-width:850px;margin:auto;padding:15px}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 4px 16px;border-bottom:1px solid #145174;
+}
+.brand{font-size:21px;font-weight:900;letter-spacing:4px;color:var(--cyan);text-shadow:0 0 15px #16baff}
+.sub{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:4px}
+.pill{font-size:10px;color:var(--green);border:1px solid #167b65;padding:7px 11px;border-radius:20px}
+.hero{text-align:center;padding:32px 0 25px}
+.core{
+  width:210px;height:210px;margin:auto auto 22px;
+  border:1px solid #26baff;border-radius:50%;
+  position:relative;display:grid;place-items:center;
+  background:radial-gradient(circle,#0d4567,#061a2b 57%,#020914 75%);
+  box-shadow:0 0 22px #16baff66,inset 0 0 35px #16baff44;
+}
+.core:before,.core:after{
+  content:"";position:absolute;border:1px solid var(--blue);
+  border-radius:50%;inset:12px;
+  box-shadow:0 0 15px #16baff66;
+}
+.core:after{
+  inset:-10px;border-style:dashed;
+  border-color:#54dfff;opacity:.65;
+  animation:rotate 22s linear infinite;
+}
+.orbit{
+  position:absolute;inset:29px;border:1px solid #4ad9ff77;
+  border-radius:50%;border-left-color:transparent;
+  border-right-color:transparent;
+  animation:rotate 9s linear infinite reverse;
+}
+.core span{
+  font-size:25px;font-weight:900;letter-spacing:5px;
+  color:#d8faff;text-shadow:0 0 18px var(--blue);
+}
+.core.listening{
+  box-shadow:0 0 45px #16baff,inset 0 0 45px #16baff88;
+}
+.core.listening:after{animation-duration:3s}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.status{font-size:12px;letter-spacing:3px;color:var(--green)}
+.wave{height:30px;display:flex;justify-content:center;align-items:center;gap:4px;margin:14px}
+.wave i{width:3px;height:8px;background:var(--cyan);border-radius:5px;box-shadow:0 0 8px var(--blue)}
+.wave i:nth-child(3n){height:19px}
+.wave i:nth-child(4n){height:13px}
+.panel{
+  background:linear-gradient(135deg,rgba(8,37,58,.85),rgba(3,15,28,.9));
+  border:1px solid #145477;border-radius:13px;
+  padding:16px;margin:13px 0;
+  box-shadow:0 0 18px #087cb922,inset 0 0 15px #087cb911;
+}
+h2{font-size:12px;letter-spacing:2px;color:var(--cyan);margin:0 0 14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-button,.linkbtn{border:1px solid #17618c;background:linear-gradient(180deg,#10314b,#091a2b);color:var(--white);border-radius:11px;padding:12px 10px;font-size:13px;font-weight:600;text-align:center;text-decoration:none;display:block;cursor:pointer}
-button:active,.linkbtn:active{transform:scale(.98);background:#124365}
-.primary{background:linear-gradient(120deg,#087cb9,#07517f);border-color:#37caff}
-.mic{width:78px;height:78px;border-radius:50%;margin:16px auto 8px;font-size:27px;display:grid;place-items:center;background:radial-gradient(circle,#11628e,#08223a);box-shadow:0 0 22px #139fe966;border:1px solid #42cfff}
+button{
+  color:var(--white);background:linear-gradient(140deg,#0b3552,#061725);
+  border:1px solid #17618c;border-radius:9px;
+  padding:13px 8px;font-size:12px;font-weight:650;
+  cursor:pointer;
+}
+button:active{transform:scale(.97);background:#10517a}
+.primary{background:linear-gradient(120deg,#087cb9,#07517f);border-color:#45d4ff}
+.mic{
+  width:78px;height:78px;border-radius:50%;
+  font-size:27px;margin:15px auto 9px;display:block;
+  background:radial-gradient(circle,#11628e,#08223a);
+  box-shadow:0 0 25px #139fe988;border:1px solid #42cfff;
+}
 small,.muted{color:var(--muted);font-size:11px}
-input{width:100%;background:#030b13;border:1px solid #174666;border-radius:10px;color:var(--white);padding:13px;font-size:14px;outline:none}
-input:focus{border-color:var(--cyan)}
+input{
+  width:100%;min-width:0;background:#020b14;
+  border:1px solid #17618c;border-radius:9px;
+  padding:13px;color:white;font-size:14px;outline:none;
+}
+input:focus{border-color:var(--cyan);box-shadow:0 0 10px #16baff44}
 .row{display:flex;gap:8px}
-.row input{min-width:0}
-.row button{min-width:74px}
-#log{font-size:13px;line-height:1.55;max-height:190px;overflow:auto}
-.entry{border-bottom:1px solid #143047;padding:8px 0}
-.entry b{color:var(--cyan);font-size:11px;letter-spacing:1px}
-footer{text-align:center;color:#67869c;font-size:10px;padding:18px 0}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.hero{padding:34px 0 24px}.core{width:210px;height:210px}}
+.row button{min-width:72px}
+#log{font-size:12px;line-height:1.6;max-height:190px;overflow:auto}
+.entry{padding:8px 0;border-bottom:1px solid #12334a;overflow-wrap:anywhere}
+.entry b{font-size:10px;letter-spacing:1px;color:var(--cyan)}
+.device{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.device div div{font-size:13px;margin-top:4px}
+footer{text-align:center;color:#63869b;font-size:10px;padding:20px}
+@media(min-width:600px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .core{width:235px;height:235px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">PERSONAL AI INTERFACE · V1.0</div></div><div class="pill">● READY</div></header>
+
+<header>
+  <div>
+    <div class="brand">J.A.R.V.I.S.</div>
+    <div class="sub">HOLOGRAPHIC INTERFACE · V2.0</div>
+  </div>
+  <div class="pill">● SYSTEM READY</div>
+</header>
+
 <section class="hero">
-<div class="core" id="core"><span>JARVIS</span></div>
-<div class="status" id="status">SYSTEM READY</div>
-<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<button class="mic primary" id="mic" aria-label="Mulai bicara">🎙</button>
-<div class="muted" id="micHelp">Tekan untuk mencoba perintah suara</div>
+  <div class="core" id="core">
+    <div class="orbit"></div>
+    <span>JARVIS</span>
+  </div>
+  <div class="status" id="status">SYSTEM ONLINE</div>
+  <div class="wave">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <button class="mic primary" id="mic">🎙</button>
+  <div class="muted" id="micHelp">Tekan mikrofon untuk berbicara</div>
 </section>
+
 <section class="panel">
-<h2>Perintah cepat</h2>
-<div class="grid">
-<button class="primary" onclick="openGemini()">✦ Buka Gemini</button>
-<button onclick="openYouTube()">▶ YouTube</button>
-<button onclick="speak('Saya siap membantu. Silakan buka Gemini untuk percakapan AI.')">◖ Uji suara</button>
-<button onclick="showHelp()">? Bantuan</button>
+  <h2>QUICK COMMAND</h2>
+  <div class="grid">
+    <button class="primary" onclick="openGemini()">✦ Gemini</button>
+    <button onclick="openYouTube()">▶ YouTube</button>
+    <button onclick="openWhatsApp()">◉ WhatsApp</button>
+    <button onclick="showHelp()">? Bantuan</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>COMMUNICATION INTERFACE</h2>
+  <div class="row">
+    <input id="command" placeholder="Masukkan perintah..." autocomplete="off">
+    <button class="primary" id="send">Kirim</button>
+  </div>
+  <p class="muted">JARVIS V2.0 · Mode perintah lokal. Belum terhubung ke AI eksternal.</p>
+</section>
+
+<section class="panel">
+  <h2>ACTIVITY LOG</h2>
+  <div id="log">
+    <div class="entry"><b>SYSTEM</b><br>JARVIS Holographic V2.0 berhasil dimuat.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>SYSTEM MONITOR</h2>
+  <div class="device">
+    <div><small>PERANGKAT</small><div>OPPO CPH1933*</div></div>
+    <div><small>PLATFORM</small><div>Android 11*</div></div>
+    <div><small>JARINGAN</small><div id="network">Memeriksa...</div></div>
+    <div><small>VOICE SYSTEM</small><div id="voiceStatus">Memeriksa...</div></div>
+  </div>
+  <p class="muted">*Informasi perangkat dimasukkan secara manual.</p>
+</section>
+
+<footer>J.A.R.V.I.S. HOLOGRAPHIC V2.0 · PERSONAL ASSISTANT</footer>
 </div>
-</section>
-<section class="panel">
-<h2>Komunikasi dengan JARVIS</h2>
-<div class="row"><input id="command" placeholder="Ketik perintah atau pertanyaan..." autocomplete="off"><button class="primary" id="send">Kirim</button></div>
-<p class="muted">Untuk jawaban AI, tombol Gemini akan membuka asisten Gemini. Dashboard ini tidak mengirim pesan atau data ke layanan eksternal secara otomatis.</p>
-</section>
-<section class="panel">
-<h2>Riwayat aktivitas</h2>
-<div id="log"><div class="entry"><b>SYSTEM</b><br>Dashboard lokal berhasil dimuat.</div></div>
-</section>
-<section class="panel">
-<h2>Status perangkat</h2>
-<div class="grid">
-<div><small>PERANGKAT</small><div>OPPO CPH1933*</div></div>
-<div><small>PLATFORM</small><div>Android 11*</div></div>
-<div><small>JARINGAN</small><div id="network">Memeriksa…</div></div>
-<div><small>SUARA</small><div id="voiceStatus">Memeriksa…</div></div>
-</div>
-<p class="muted">*Model dan versi Android adalah informasi yang dimasukkan untuk rancangan ini, bukan hasil pembacaan otomatis. Status jaringan hanya perkiraan dari browser.</p>
-</section>
-<footer>J.A.R.V.I.S. V1.0 · Antarmuka lokal · Tidak memiliki akses sistem penuh</footer>
-</div>
+
 <script>
 const $=id=>document.getElementById(id);
-function log(who,msg){const d=document.createElement('div');d.className='entry';const b=document.createElement('b');b.textContent=who;const t=document.createElement('div');t.textContent=msg;d.append(b,document.createElement('br'),t);$('log').prepend(d)}
-function setStatus(s){$('status').textContent=s}
-function speak(text){if(!('speechSynthesis'in window)){log('VOICE','Pembacaan suara tidak didukung browser ini.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=0.96;u.pitch=0.95;speechSynthesis.speak(u);log('JARVIS',text)}
-function openGemini(){log('ACTION','Membuka Gemini.');location.href='https://gemini.google.com/app'}
-function openYouTube(){log('ACTION','Membuka YouTube.');location.href='https://m.youtube.com'}
-function showHelp(){const msg='Saya adalah dashboard JARVIS versi pertama. Saya dapat membuka Gemini dan YouTube, menerima input, serta mencoba fitur suara browser. Untuk jawaban AI, lanjutkan percakapan di Gemini.';log('HELP',msg);speak(msg)}
+
+function log(who,msg){
+  const d=document.createElement('div');
+  d.className='entry';
+  const b=document.createElement('b');
+  b.textContent=who;
+  const t=document.createElement('div');
+  t.textContent=msg;
+  d.append(b,document.createElement('br'),t);
+  $('log').prepend(d);
+}
+
+function setStatus(s){
+  $('status').textContent=s;
+}
+
+function speak(text){
+  if(!('speechSynthesis' in window)){
+    log('VOICE','Suara tidak didukung browser.');
+    return;
+  }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='id-ID';
+  u.rate=0.92;
+  u.pitch=0.88;
+  speechSynthesis.speak(u);
+}
+
+function openGemini(){
+  log('ACTION','Membuka Gemini.');
+  location.href='https://gemini.google.com/app';
+}
+
+function openYouTube(){
+  log('ACTION','Membuka YouTube.');
+  location.href='https://m.youtube.com';
+}
+
+function openWhatsApp(){
+  log('ACTION','Membuka WhatsApp.');
+  location.href='https://wa.me/';
+}
+
+function openAndroidSettings(){
+  log('ACTION','Pengaturan Android membutuhkan aplikasi native.');
+}
+
+function showHelp(){
+  const msg='Saya JARVIS, asisten digital pribadi. Saya dapat mengenali beberapa perintah suara, membaca waktu dan tanggal, serta membuka layanan tertentu.';
+  log('HELP',msg);
+  speak(msg);
+}
 
 function runCommand(v){
   const c=v.trim();
@@ -99,56 +246,54 @@ function runCommand(v){
 
   log('YOU',c);
   $('command').value='';
-
   const q=c.toLowerCase();
   let msg='';
 
-  if(q.includes('halo') || q.includes('hai')){
-    msg='Halo. JARVIS siap membantu. Apa yang ingin kamu lakukan?';
+  if(/\b(halo|hai|hello|selamat pagi|selamat siang|selamat malam)\b/.test(q)){
+    msg='Halo. JARVIS siap membantu Anda.';
   }
-  else if(q.includes('nama kamu')){
+  else if(q.includes('nama kamu') || q.includes('siapa namamu')){
     msg='Nama saya JARVIS, asisten pribadi digital Anda.';
   }
   else if(q.includes('siapa kamu')){
     msg='Saya JARVIS, asisten digital yang sedang dikembangkan.';
   }
-  else if(q.includes('jam')){
-    msg='Waktu pada perangkat: '+
-    new Date().toLocaleTimeString('id-ID',{
-      hour:'2-digit',
-      minute:'2-digit'
+  else if(q.includes('jam berapa') || q==='jam'){
+    msg='Waktu saat ini '+new Date().toLocaleTimeString('id-ID',{
+      hour:'2-digit',minute:'2-digit'
     });
   }
   else if(q.includes('tanggal') || q.includes('hari ini')){
     msg='Hari ini '+new Date().toLocaleDateString('id-ID',{
-      weekday:'long',
-      day:'numeric',
-      month:'long',
-      year:'numeric'
+      weekday:'long',day:'numeric',month:'long',year:'numeric'
     });
   }
   else if(q.includes('youtube')){
     msg='Baik. Membuka YouTube.';
-    log('JARVIS',msg);
-    speak(msg);
-    openYouTube();
-    return;
+    log('JARVIS',msg);speak(msg);openYouTube();return;
+  }
+  else if(q.includes('whatsapp')){
+    msg='Baik. Membuka WhatsApp.';
+    log('JARVIS',msg);speak(msg);openWhatsApp();return;
+  }
+  else if(q.includes('pengaturan')){
+    msg='Pengaturan perangkat memerlukan integrasi aplikasi Android.';
   }
   else if(q.includes('gemini')){
-    msg='Membuka Gemini.';
-    log('JARVIS',msg);
-    speak(msg);
-    openGemini();
-    return;
+    msg='Baik. Membuka Gemini.';
+    log('JARVIS',msg);speak(msg);openGemini();return;
   }
-  else if(q.includes('terima kasih')){
-    msg='Sama-sama. Senang bisa membantu.';
+  else if(q.includes('terima kasih') || q.includes('makasih')){
+    msg='Sama-sama. Senang dapat membantu.';
   }
-  else if(q.includes('kamu bisa apa')){
-    msg='Saya bisa mengenali suara, menjawab beberapa pertanyaan dasar, membaca waktu dan tanggal, serta membuka layanan tertentu.';
+  else if(q.includes('kamu bisa apa') || q.includes('bantuan')){
+    msg='Saya dapat menyapa, membaca waktu dan tanggal, membuka YouTube, Gemini, dan WhatsApp.';
+  }
+  else if(q.includes('siapa pembuatmu')){
+    msg='Saya adalah proyek asisten digital yang sedang Anda kembangkan.';
   }
   else{
-    msg='Maaf, saya belum memahami perintah tersebut. Silakan coba pertanyaan lain.';
+    msg='Maaf, perintah tersebut belum tersedia dalam sistem saya.';
   }
 
   log('JARVIS',msg);
@@ -156,9 +301,12 @@ function runCommand(v){
 }
 
 $('send').addEventListener('click',()=>runCommand($('command').value));
-$('command').addEventListener('keydown',e=>{if(e.key==='Enter')runCommand($('command').value)});
+$('command').addEventListener('keydown',e=>{
+  if(e.key==='Enter')runCommand($('command').value);
+});
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-alert('SpeechRecognition: '+typeof SR);
+
 if(SR){
   $('voiceStatus').textContent='Tersedia';
   const rec=new SR();
@@ -169,17 +317,18 @@ if(SR){
   rec.onstart=()=>{
     $('core').classList.add('listening');
     setStatus('LISTENING...');
-    $('micHelp').textContent='Silakan berbicara';
+    $('micHelp').textContent='Silakan berbicara...';
   };
 
   rec.onend=()=>{
     $('core').classList.remove('listening');
-    setStatus('SYSTEM READY');
+    setStatus('SYSTEM ONLINE');
+    $('micHelp').textContent='Tekan mikrofon untuk berbicara';
   };
 
   rec.onerror=e=>{
     log('VOICE','Kesalahan: '+e.error);
-    $('micHelp').textContent='Suara tidak tersedia saat ini';
+    $('micHelp').textContent='Mikrofon tidak tersedia saat ini';
   };
 
   rec.onresult=e=>{
@@ -190,17 +339,19 @@ if(SR){
 
   $('mic').onclick=()=>{
     try{rec.start();}
-    catch(e){log('VOICE','Mikrofon belum siap.');}
+    catch(e){log('VOICE','Mikrofon sedang digunakan atau belum siap.');}
   };
 }else{
   $('voiceStatus').textContent='Tidak tersedia';
-  $('micHelp').textContent='Pengenalan suara tidak didukung browser';
+  $('micHelp').textContent='Browser tidak mendukung pengenalan suara';
 }
 
-$('network').textContent=navigator.onLine?'Online (browser)':'Offline';
-window.addEventListener('online',()=>$('network').textContent='Online (browser)');
-window.addEventListener('offline',()=>$('network').textContent='Offline');
-window.addEventListener('offline',()=>$('network').textContent='Offline');
+function updateNetwork(){
+  $('network').textContent=navigator.onLine?'Online':'Offline';
+}
+updateNetwork();
+window.addEventListener('online',updateNetwork);
+window.addEventListener('offline',updateNetwork);
 </script>
 </body>
 </html>
