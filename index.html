@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#020914">
-<title>J.A.R.V.I.S. — Holographic V2.0</title>
+<title>J.A.R.V.I.S. — Holographic V3.0</title>
 <style>
 :root{
   --bg:#020914;
@@ -125,7 +126,7 @@ footer{text-align:center;color:#63869b;font-size:10px;padding:20px}
 <header>
   <div>
     <div class="brand">J.A.R.V.I.S.</div>
-    <div class="sub">HOLOGRAPHIC INTERFACE · V2.0</div>
+    <div class="sub">HOLOGRAPHIC INTERFACE · V3.0</div>
   </div>
   <div class="pill">● SYSTEM READY</div>
 </header>
@@ -160,13 +161,13 @@ footer{text-align:center;color:#63869b;font-size:10px;padding:20px}
     <input id="command" placeholder="Masukkan perintah..." autocomplete="off">
     <button class="primary" id="send">Kirim</button>
   </div>
-  <p class="muted">JARVIS V2.0 · Mode perintah lokal. Belum terhubung ke AI eksternal.</p>
+  <p class="muted">JARVIS V3.0 · Local Commands + Cloud Memory. AI eksternal belum terhubung.</p>
 </section>
 
 <section class="panel">
   <h2>ACTIVITY LOG</h2>
   <div id="log">
-    <div class="entry"><b>SYSTEM</b><br>JARVIS Holographic V2.0 berhasil dimuat.</div>
+    <div class="entry"><b>SYSTEM</b><br>JARVIS Holographic V3.0 berhasil dimuat.</div>
   </div>
 </section>
 
@@ -177,15 +178,19 @@ footer{text-align:center;color:#63869b;font-size:10px;padding:20px}
     <div><small>PLATFORM</small><div>Android 11*</div></div>
     <div><small>JARINGAN</small><div id="network">Memeriksa...</div></div>
     <div><small>VOICE SYSTEM</small><div id="voiceStatus">Memeriksa...</div></div>
+    <div><small>MEMORY SYSTEM</small><div id="memoryStatus">Memeriksa...</div></div>
   </div>
   <p class="muted">*Informasi perangkat dimasukkan secara manual.</p>
 </section>
 
-<footer>J.A.R.V.I.S. HOLOGRAPHIC V2.0 · PERSONAL ASSISTANT</footer>
+<footer>J.A.R.V.I.S. HOLOGRAPHIC V3.0 · PERSONAL ASSISTANT</footer>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
+
+// ALAMAT CLOUDFLARE WORKER
+const API_URL='https://jarvis-core.laston-gaming22.workers.dev';
 
 function log(who,msg){
   const d=document.createElement('div');
@@ -235,18 +240,132 @@ function openAndroidSettings(){
 }
 
 function showHelp(){
-  const msg='Saya JARVIS, asisten digital pribadi. Saya dapat mengenali beberapa perintah suara, membaca waktu dan tanggal, serta membuka layanan tertentu.';
+  const msg='Saya JARVIS, asisten digital pribadi. Saya dapat mengenali beberapa perintah lokal, membaca waktu dan tanggal, membuka layanan tertentu, serta menyimpan dan mengambil memori.';
   log('HELP',msg);
   speak(msg);
 }
 
-function runCommand(v){
+// MENYIMPAN MEMORI KE CLOUDFLARE D1
+async function saveMemory(content){
+  try{
+    setStatus('SAVING MEMORY...');
+
+    const response=await fetch(API_URL+'/memory',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        category:'umum',
+        content:content
+      })
+    });
+
+    const data=await response.json();
+
+    if(!response.ok || !data.success){
+      throw new Error(data.error || 'Gagal menyimpan memori.');
+    }
+
+    const msg='Memori berhasil disimpan ke database.';
+    log('MEMORY',msg);
+    speak(msg);
+    setStatus('SYSTEM ONLINE');
+  }catch(error){
+    log('ERROR','Memori gagal disimpan. Periksa koneksi Worker.');
+    speak('Maaf, saya gagal menyimpan memori.');
+    setStatus('MEMORY ERROR');
+  }
+}
+
+// MENGAMBIL MEMORI DARI CLOUDFLARE D1
+async function getMemories(){
+  try{
+    setStatus('ACCESSING MEMORY...');
+
+    const response=await fetch(API_URL+'/memory');
+    const data=await response.json();
+
+    if(!response.ok || !data.success){
+      throw new Error('Gagal mengambil memori.');
+    }
+
+    const memories=data.memories || [];
+
+    if(memories.length===0){
+      const msg='Database memori masih kosong.';
+      log('MEMORY',msg);
+      speak(msg);
+    }else{
+      log('MEMORY','Ditemukan '+memories.length+' data memori.');
+
+      const latest=memories.slice(0,5);
+
+      latest.forEach((item,index)=>{
+        log('MEMORY '+(index+1),'['+item.category+'] '+item.content);
+      });
+
+      const spoken=latest.slice(0,3)
+        .map(item=>item.content)
+        .join('. ');
+
+      speak('Berikut memori yang saya temukan. '+spoken);
+    }
+
+    setStatus('SYSTEM ONLINE');
+  }catch(error){
+    log('ERROR','Gagal mengambil memori dari Cloudflare.');
+    speak('Maaf, sistem memori tidak dapat diakses.');
+    setStatus('MEMORY ERROR');
+  }
+}
+
+// MEMERIKSA KONEKSI WORKER
+async function checkMemoryConnection(){
+  try{
+    const response=await fetch(API_URL+'/memory');
+    const data=await response.json();
+
+    if(response.ok && data.success){
+      $('memoryStatus').textContent='Terhubung';
+      log('SYSTEM','Cloudflare Memory API terhubung.');
+    }else{
+      $('memoryStatus').textContent='Error';
+    }
+  }catch(error){
+    $('memoryStatus').textContent='Tidak terhubung';
+    log('SYSTEM','Koneksi Memory API gagal.');
+  }
+}
+
+async function runCommand(v){
   const c=v.trim();
   if(!c)return;
 
   log('YOU',c);
   $('command').value='';
   const q=c.toLowerCase();
+
+  // PERINTAH MENYIMPAN MEMORI
+  const saveMatch=c.match(
+    /^(?:ingat(?:lah)?(?: bahwa)?|simpan memori(?: bahwa)?)\s+(.+)$/i
+  );
+
+  if(saveMatch){
+    await saveMemory(saveMatch[1].trim());
+    return;
+  }
+
+  // PERINTAH MENGAMBIL MEMORI
+  if(
+    q.includes('apa yang kamu ingat') ||
+    q.includes('apa saja memorimu') ||
+    q.includes('tampilkan memori') ||
+    q.includes('baca memorimu') ||
+    q.includes('lihat memori')
+  ){
+    await getMemories();
+    return;
+  }
+
   let msg='';
 
   if(/\b(halo|hai|hello|selamat pagi|selamat siang|selamat malam)\b/.test(q)){
@@ -287,7 +406,7 @@ function runCommand(v){
     msg='Sama-sama. Senang dapat membantu.';
   }
   else if(q.includes('kamu bisa apa') || q.includes('bantuan')){
-    msg='Saya dapat menyapa, membaca waktu dan tanggal, membuka YouTube, Gemini, dan WhatsApp.';
+    msg='Saya dapat menyapa, membaca waktu dan tanggal, membuka layanan, menyimpan memori, dan mengambil memori.';
   }
   else if(q.includes('siapa pembuatmu')){
     msg='Saya adalah proyek asisten digital yang sedang Anda kembangkan.';
@@ -300,7 +419,10 @@ function runCommand(v){
   speak(msg);
 }
 
-$('send').addEventListener('click',()=>runCommand($('command').value));
+$('send').addEventListener('click',()=>{
+  runCommand($('command').value);
+});
+
 $('command').addEventListener('keydown',e=>{
   if(e.key==='Enter')runCommand($('command').value);
 });
@@ -349,9 +471,13 @@ if(SR){
 function updateNetwork(){
   $('network').textContent=navigator.onLine?'Online':'Offline';
 }
+
 updateNetwork();
 window.addEventListener('online',updateNetwork);
 window.addEventListener('offline',updateNetwork);
+
+// PERIKSA KONEKSI MEMORI SAAT WEBSITE DIBUKA
+checkMemoryConnection();
 </script>
 </body>
 </html>
